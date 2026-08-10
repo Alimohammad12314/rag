@@ -1,0 +1,36 @@
+# Central config for the local RAG pipeline
+# Edit values here rather than hardcoding them in scripts.
+
+paths:
+  docs_root: "./docs"              # root folder, structure: docs/{program}/{doc_type}/*.pdf
+  chroma_persist_dir: "./chroma_db"
+  docstore_persist_dir: "./docstore"   # tracks what's already been ingested (incremental runs)
+
+embedding:
+  model_name: "BAAI/bge-large-en-v1.5"
+  device: "cuda"
+
+chunking:
+  # chunk size / overlap per doc_type; add new doc_types here as they appear (e.g. "minutes")
+  default:
+    chunk_size: 512
+    chunk_overlap: 80
+  ordinance:
+    chunk_size: 384
+    chunk_overlap: 50
+  regulation:
+    chunk_size: 512
+    chunk_overlap: 80
+
+llm:
+  api_base: "http://localhost:8000/v1"   # vLLM OpenAI-compatible endpoint
+  model_name: "Qwen2.5-7B-Instruct"
+  api_key: "not-needed"
+  temperature: 0.1
+  max_tokens: 800
+
+retrieval:
+  similarity_top_k: 6
+
+chroma:
+  collection_name: "college_docs"
